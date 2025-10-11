@@ -1,25 +1,24 @@
 package ru.netology.hibernate.repository;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import lombok.AllArgsConstructor;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import ru.netology.hibernate.entity.Person;
+import ru.netology.hibernate.entity.PersonProfile;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-@AllArgsConstructor
-public class PersonRepository {
+public interface PersonRepository extends JpaRepository<Person, PersonProfile> {
 
-    @PersistenceContext
-    private EntityManager entityManager;
+    @Query("SELECT p FROM Person p WHERE lower(p.cityOfLiving) = lower(:city)")
+    List<Person> findByCityOfLiving(@Param("city") String city);
 
-    public List<Person> getPersonByCity(String city) {
-        return entityManager.createQuery("SELECT p FROM Person p WHERE lower(p.cityOfLiving) = lower(:city)")
-                .setParameter("city", city)
-                .getResultList();
-    }
+    List<Person> findByPersonId_AgeLessThanOrderByPersonId_Age(int ageIsLessThan);
+
+    Optional<Person> findFirst1ByPersonId_NameAndPersonId_Surname(String name, String surname);
 
 }
 
