@@ -18,6 +18,8 @@ public interface PersonRepository extends JpaRepository<Person, PersonProfile> {
 
     List<Person> findByPersonId_AgeLessThanOrderByPersonId_Age(int ageIsLessThan);
 
+    List<Person> findByPersonId_Age(int age);
+
     Optional<Person> findFirst1ByPersonId_NameAndPersonId_Surname(String name, String surname);
 
 }

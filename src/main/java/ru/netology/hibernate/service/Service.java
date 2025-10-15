@@ -20,10 +20,12 @@ public class Service {
         return repository.findByPersonId_AgeLessThanOrderByPersonId_Age(age);
     }
 
+    public List<Person> getPersonByAge(int age) {
+        return repository.findByPersonId_Age(age);
+    }
+
     public Optional<Person> getPersonByNameAndSurname(String name, String surname) {
         return repository.findFirst1ByPersonId_NameAndPersonId_Surname(name, surname);
     }
-
-
 
 }
